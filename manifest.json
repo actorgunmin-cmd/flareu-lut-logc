@@ -1,11 +1,20 @@
 {
   "name": "flareu-lut-logc",
-  "version": "1.0.0",
-  "description": "LogC plates to shot-matched Rec.709 for AI input, and back to LogC: LUT layers, return LUTs, scripts, round-trip QC.",
+  "version": "1.1.0",
+  "description": "LogC plates to shot-matched Rec.709 for AI input, and back to LogC: LUT layers, return LUTs, scripts, round-trip QC, and how to put shadows, performer colour, spill and grain into the LogC comp.",
   "entrypoint": "AGENTS.md",
   "skill": "SKILL.md",
   "status": "STATUS.md",
-  "references": ["usage", "shot-match", "return-lut", "qc", "pitfalls"],
-  "templates": ["templates/task-brief.md"],
+  "references": [
+    "usage",
+    "shot-match",
+    "return-lut",
+    "composite-in-logc",
+    "qc",
+    "pitfalls"
+  ],
+  "templates": [
+    "templates/task-brief.md"
+  ],
   "repositoryPolicy": "no performer imagery, no camera originals, no ARRI LUT copy; never save the open .aep from a script"
 }

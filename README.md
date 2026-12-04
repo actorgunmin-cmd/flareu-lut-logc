@@ -26,6 +26,8 @@ AI 에이전트(Codex, Claude 등)는 [AGENTS.md](AGENTS.md)부터 읽는다.
 | 컷 하나만 LUT 한 장으로 LogC로 되돌리기 | `lut/by_shot/<컷>_AI_Rec709_to_LogC.cube` |
 | 컷 보정 없는 Rec.709 → LogC | `lut/FlareU_Rec709_to_LogC.cube` |
 | 새 컷·다른 카메라 LUT로 되돌림 LUT 만들기 | `scripts/make_return_lut.py` |
+| 그림자(어둡게 하기)를 LogC 컴프 안에 넣기 | `scripts/logc_levels.py` → Levels 조정 레이어 + 루마 매트 |
+| 인물 색·초록 번짐·그레인을 AI Input 아래에 넣기 | [references/composite-in-logc.md](references/composite-in-logc.md) |
 
 ## 구조
 
@@ -34,8 +36,8 @@ AI 에이전트(Codex, Claude 등)는 [AGENTS.md](AGENTS.md)부터 읽는다.
 | `SKILL.md` / `AGENTS.md` / `CLAUDE.md` | 스킬 / 에이전트 지침 / Claude 진입점 |
 | `STATUS.md` | 확인된 것, 확인 안 된 것 |
 | `lut/` | 두 레이어 `.aep`, 공통 되돌림 LUT(65³), 컷별 되돌림 LUT 22개(33³), 컷별 감마표 |
-| `scripts/` | 에펙 스크립트 3개, LUT 생성, LUT 검사, 프레임 검수 |
-| `references/` | 사용법, 컷별 색 맞추기, 되돌림 LUT 만들기, 검수, 문제 해결 |
+| `scripts/` | 에펙 스크립트 3개, LUT 생성, LUT 검사, 프레임 검수, LogC 그림자 Levels 맞추기 |
+| `references/` | 사용법, 컷별 색 맞추기, 되돌림 LUT 만들기, LogC 컴프 안 합성 효과, 검수, 문제 해결 |
 | `templates/task-brief.md` | 새 씬 작업 지시서 |
 
 ## 필요한 것

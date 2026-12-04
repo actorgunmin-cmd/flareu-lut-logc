@@ -1,6 +1,6 @@
 ---
 name: flareu-lut-logc
-description: LogC 원본 플레이트에 LUT와 컷별 색감을 올려 AI 입력용 Rec.709로 통일하고, AI 결과나 합성 결과를 다시 원본과 같은 LogC로 되돌린다. LUT 두 레이어 설치, 컷별 색 맞추기, Rec.709→LogC 되돌림 LUT 제작, 로그 납품, 왕복 검수를 할 때 사용한다.
+description: LogC 원본 플레이트에 LUT와 컷별 색감을 올려 AI 입력용 Rec.709로 통일하고, AI 결과나 합성 결과를 다시 원본과 같은 LogC로 되돌린다. LUT 두 레이어 설치, 컷별 색 맞추기, Rec.709→LogC 되돌림 LUT 제작, LogC 컴프 안에 그림자·인물 색·번짐·그레인 넣기, 로그 납품, 왕복 검수를 할 때 사용한다.
 ---
 
 # LUT 올리기 → 다시 LogC로 빼기
@@ -49,7 +49,15 @@ python scripts/check_lut.py "<정방향.cube>" <출력 폴더>
 - 합성에 섞을 배경처럼 AI Input 아래에 꼭 있어야 하는 판은 LogC Return을 **복제해 소스만 바꾸고 조정 레이어를 끈** 레이어로 넣는다.
 - 두 레이어와 컷별 LUT를 **같이 쓰지 않는다.** 되돌림이 두 번 걸린다.
 
-## 6. 검수 (통과 전에는 완료가 아니다)
+## 6. AI Input 아래에 효과 넣기 (그림자, 인물 색, 번짐, 그레인)
+
+AI Input 아래는 LogC다. 화면에서 원하는 변화를 LogC 값의 변화로 바꿔 넣는다 → `references/composite-in-logc.md`.
+
+- **그림자:** 선형 곱하기(그림자가 남기는 빛)를 컷별 되돌림 LUT로 LogC에 옮겨 채널별 Levels로 맞춘다. `python scripts/logc_levels.py lut/by_shot/<컷>_AI_Rec709_to_LogC.cube r g b <판.png> [<매트.png>]` → 조정 레이어 + 루마 매트, 세기 = 불투명도. 검은 단색을 불투명도로 얹지 않는다.
+- **Linear Light 보정 영상**(번짐, 그레인)은 16bpc 중립 **127/255** 둘레로 만든다.
+- 판이나 컷 감마가 바뀌면 그 컷의 값도 다시 잰다.
+
+## 7. 검수 (통과 전에는 완료가 아니다)
 
 1. 씬 컴프에서 `scripts/ae_roundtrip_frames.jsx` → 컷마다 원본 LogC / 입력 Rec.709 / 되돌린 LogC 세 장.
 2. `python scripts/qc_frames.py <프레임 폴더>` → 전 컷 `OK`.

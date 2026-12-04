@@ -7,6 +7,7 @@
 | 무엇을 켜고 어디에 넣는지 | `references/usage.md` |
 | 컷별 색 맞추기 | `references/shot-match.md` |
 | 되돌림 LUT 만들기·교체 | `references/return-lut.md` |
+| LogC 컴프 안에 그림자·인물 색·번짐·그레인 넣기 | `references/composite-in-logc.md` |
 | 합격 판정 | `references/qc.md` |
 | 이상할 때 | `references/pitfalls.md` |
 

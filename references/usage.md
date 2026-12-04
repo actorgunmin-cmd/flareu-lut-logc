@@ -21,6 +21,10 @@ AI Input | LogC to Rec.709 + Shot Match   조정 레이어, 기본 켬
 | Rec.709 배경을 LogC 컷과 합성 | 켬 | 끔(납품 때 켬) | LogC Return을 복제 → 소스를 배경으로 교체 → 조정 레이어 끔 → AI Input **아래** |
 | 에펙 밖에서 컷 하나만 되돌리기 | — | — | `lut/by_shot/<컷>_AI_Rec709_to_LogC.cube` 한 장만 적용 |
 
+## AI Input 아래에 넣는 효과
+
+그림자, 인물 색, 초록 번짐, 그레인처럼 LogC 위에서 작동하는 레이어는 `composite-in-logc.md`. 요점: 그림자는 Levels(컷별 되돌림 LUT로 맞춘 값), Linear Light 보정 영상의 중립은 127/255(16bpc).
+
 ## 주의
 
 - Levels 키는 **컴프 시간 기준 Hold 키**다. AI 결과를 다른 컷 자리에 놓으면 다른 컷의 감마로 되돌아간다.
